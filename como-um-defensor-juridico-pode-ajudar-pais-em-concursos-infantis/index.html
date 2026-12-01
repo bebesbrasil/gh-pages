@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como um defensor jurídico pode ajudar pais em concursos infantis? - Bebês Brasil</title>
+    <meta name="description" content="Descubra como um defensor jurídico pode proteger os direitos dos pais em concursos infantis e garantir justiça em situações complexas.">
+    
+    
+    <link rel="canonical" href="https://bebesbrasil.com.br/como-um-defensor-juridico-pode-ajudar-pais-em-concursos-infantis/" />
+    
+    
+    
+    
+    <link rel="icon" href="/static/uploads/BEBES-BRASIL.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="/static/uploads/BEBES-BRASIL.png">
+    
+
+    <link rel="stylesheet" href="/themes/gshow_pop_v2/assets/css/style.css?v=2.0">
+    <!-- Bootstrap Icons (Usado internamente pelo CMS e para redes sociais) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Algumas lógicas do CMS dependem de classes Bootstrap puras (RaioX). Injetamos a versão ultra-leve do bootstrap apenas para os blocos do CMS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Sistema de Paletas de Cores -->
+    
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6538657171281569"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="gs-header">
+    <div class="gs-header__container">
+        <!-- Lado Esquerdo -->
+        <div class="gs-header__left">
+            <button class="gs-header__menu-btn" id="gs-menu-toggle" aria-label="Abrir Menu">
+                <i class="bi bi-list"></i>
+                <span class="gs-header__menu-text">MENU</span>
+            </button>
+
+            <a href="/" class="gs-header__logo">
+                
+                    <img src="/static/uploads/BEBES-BRASIL-2.png" alt="Bebês Brasil">
+                
+            </a>
+        </div>
+
+        <!-- Centro: Nome do Site com fonte fina -->
+        <a href="/" class="gs-header__center">
+            Bebês Brasil
+        </a>
+
+        <!-- Lado Direito: Buscar -->
+        <div class="gs-header__right">
+            <button class="gs-header__right-item" id="gs-search-toggle" aria-label="Pesquisar" style="background:none; border:none; color:#fff;">
+                <i class="bi bi-search"></i>
+                <span style="text-transform: uppercase;">Buscar</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Overlay de Busca (Search Modal) -->
+<div class="gs-search-overlay" id="gs-search-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; padding:2rem;">
+    <button id="gs-search-close" style="position:absolute; top:20px; right:30px; background:none; border:none; color:#fff; font-size:2rem; cursor:pointer;"><i class="bi bi-x-lg"></i></button>
+    <div style="max-width:600px; margin: 4rem auto 0; text-align:center;">
+        <input type="text" id="gs-search-input" placeholder="O que você está procurando?" style="width:100%; padding:1rem; font-size:1.5rem; border:none; border-bottom:2px solid var(--accent-color); background:transparent; color:#fff; outline:none; font-family:var(--font-ui);">
+        <div id="gs-search-results" style="margin-top:2rem; text-align:left; max-height:60vh; overflow-y:auto; font-family:var(--font-ui);"></div>
+    </div>
+</div>
+
+<!-- Sub-Barra de Categoria (Rosa Escuro) -->
+<div class="gs-header__subbar">
+    
+        <a href="/categoria/educacao/" style="color:#ffffff;">Educação</a>
+    
+</div>
+
+<!-- Overlay Escuro do Menu -->
+<div class="gs-overlay" id="gs-overlay"></div>
+
+<!-- Menu Oculto (Offcanvas) -->
+<nav class="gs-nav-offcanvas" id="gs-offcanvas">
+    <button class="gs-nav-offcanvas__close" id="gs-menu-close" aria-label="Fechar Menu">
+        <i class="bi bi-x-lg"></i>
+    </button>
+    <br><br>
+    
+        <a href="/">INÍCIO</a>
+        
+            <a href="/categoria/atividades/">Atividades</a>
+        
+            <a href="/categoria/bebes/">Bebês</a>
+        
+            <a href="/categoria/brinquedos/">Brinquedos</a>
+        
+            <a href="/categoria/criancas/">Crianças</a>
+        
+            <a href="/categoria/educacao/">Educação</a>
+        
+            <a href="/categoria/seguranca/">Segurança</a>
+        
+            <a href="/categoria/uncategorized/">Outros</a>
+        
+    
+</nav>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- MENU HAMBURGUER LOGIC ---
+        const toggleBtn = document.getElementById('gs-menu-toggle');
+        const closeBtn = document.getElementById('gs-menu-close');
+        const offcanvas = document.getElementById('gs-offcanvas');
+        const overlay = document.getElementById('gs-overlay');
+
+        function openMenu() {
+            offcanvas.classList.add('open');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            offcanvas.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        if (toggleBtn) toggleBtn.addEventListener('click', openMenu);
+        if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+        if (overlay) overlay.addEventListener('click', closeMenu);
+
+        // --- SEARCH LOGIC ---
+        const searchToggle = document.getElementById('gs-search-toggle');
+        const searchOverlay = document.getElementById('gs-search-overlay');
+        const searchClose = document.getElementById('gs-search-close');
+        const searchInput = document.getElementById('gs-search-input');
+        const searchResults = document.getElementById('gs-search-results');
+        let postsData = [];
+
+        if (searchToggle && searchOverlay) {
+            searchToggle.addEventListener('click', function() {
+                searchOverlay.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                searchInput.focus();
+                
+                // Fetch posts.json only once
+                if (postsData.length === 0) {
+                    fetch('/posts.json')
+                        .then(response => response.json())
+                        .then(data => { postsData = data; })
+                        .catch(err => console.error('Erro ao carregar pesquisa', err));
+                }
+            });
+            
+            searchClose.addEventListener('click', function() {
+                searchOverlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            searchInput.addEventListener('input', function(e) {
+                const query = e.target.value.toLowerCase();
+                searchResults.innerHTML = '';
+                if (query.length < 2) return;
+                
+                const filtered = postsData.filter(post => post.title.toLowerCase().includes(query));
+                
+                if (filtered.length === 0) {
+                    searchResults.innerHTML = '<p style="color:#aaa; text-align:center; padding:1rem;">Nenhum resultado encontrado.</p>';
+                    return;
+                }
+                
+                filtered.forEach(post => {
+                    const link = document.createElement('a');
+                    link.href = '/' + post.slug + '/';
+                    link.style.display = 'flex';
+                    link.style.gap = '15px';
+                    link.style.alignItems = 'center';
+                    link.style.padding = '10px 0';
+                    link.style.borderBottom = '1px solid #333';
+                    link.style.color = '#fff';
+                    link.style.textDecoration = 'none';
+                    
+                    let imgHtml = post.image ? `<img src="${post.image}" style="width:60px; height:60px; object-fit:cover; border-radius:4px;">` : `<div style="width:60px; height:60px; background:#444; border-radius:4px;"></div>`;
+                    
+                    link.innerHTML = imgHtml + `<div><div style="font-size:0.8rem; color:#aaa;">${post.date || ''}</div><div style="font-weight:700;">${post.title}</div></div>`;
+                    searchResults.appendChild(link);
+                });
+            });
+        }
+    });
+</script>
+
+<main class="container" style="padding-top: 3rem;">
+    <article>
+        <header class="post-header">
+            
+            <h1 class="post-title">Como um defensor jurídico pode ajudar pais em concursos infantis?</h1>
+            
+            
+                <p style="font-size: 1.25rem; color: var(--text-muted); max-width: 800px; margin: 0 auto 2rem; line-height: 1.5;">Descubra como um defensor jurídico pode proteger os direitos dos pais em concursos infantis e garantir justiça em situações complexas.</p>
+            
+
+            <div class="post-meta" style="margin-top: 1rem; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 1rem 0; max-width: 760px; margin-left: auto; margin-right: auto;">
+                
+                    <div style="display: flex; align-items: center; gap: 0.5rem; justify-content: center;">
+                        
+                            <i class="bi bi-person-circle" style="font-size: 2rem; color: var(--text-muted);"></i>
+                        
+                        <span style="font-weight: 700; color: var(--text-main);">Por <a href="/autor/luana-sabino/" style="color: var(--accent-color);">Luana Sabino</a></span>
+                    </div>
+                
+                <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem; flex: 1 1 auto;">
+                    <time datetime="2026-12-01" style="color: var(--text-muted);">
+                        01/12/2026 20:00
+                    </time>
+                    <div style="display: flex; gap: 15px; font-size: 1.3rem; color: var(--accent-color);">
+                        
+                        
+                        
+                        
+                        
+                        
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        
+            <figure class="post-featured-image">
+                <img src="/static/uploads/como-um-defensor-juridico-pode-ajudar-pais-em-concursos-infantis.jpg" alt="Como um defensor jurídico pode ajudar pais em concursos infantis?">
+            </figure>
+        
+
+        
+
+        <div class="post-content">
+            <p>Os <strong>concursos infantis</strong> t&ecirc;m ganhado cada vez mais espa&ccedil;o em diversas cidades brasileiras, oferecendo oportunidades para crian&ccedil;as ingressarem em creches, escolas p&uacute;blicas e programas educacionais de alta qualidade. Embora esses processos sejam uma alternativa importante para fam&iacute;lias que buscam garantir o direito &agrave; educa&ccedil;&atilde;o dos seus filhos, eles tamb&eacute;m podem apresentar desafios complexos. Quando surgem d&uacute;vidas, conflitos ou irregularidades, a atua&ccedil;&atilde;o de um <strong>defensor jur&iacute;dico</strong> especializado pode ser fundamental para proteger os interesses das fam&iacute;lias e assegurar o cumprimento das normas legais.</p>
+<h2>O Que S&atilde;o Concursos Infantis E Por Que Eles S&atilde;o Importantes?</h2>
+<p>Os concursos infantis s&atilde;o processos seletivos realizados por &oacute;rg&atilde;os p&uacute;blicos para definir a ordem de prioridade das crian&ccedil;as que desejam ingressar em unidades educativas, como creches e pr&eacute;-escolas. Essa modalidade de sele&ccedil;&atilde;o &eacute; especialmente relevante em localidades onde a demanda por vagas supera a oferta dispon&iacute;vel, tornando o acesso ao ensino infantil um direito disputado.</p>
+<p>Garantir uma vaga em uma institui&ccedil;&atilde;o adequada &eacute; essencial para o desenvolvimento cognitivo, social e emocional da crian&ccedil;a. Al&eacute;m disso, a educa&ccedil;&atilde;o infantil &eacute; um direito previsto em lei, e os concursos servem para organizar esse acesso de maneira transparente e justa.</p>
+<h2>Principais Desafios Enfrentados Pelos Pais Durante Concursos Infantis</h2>
+<p>Embora os concursos infantis sejam uma ferramenta importante para a organiza&ccedil;&atilde;o do acesso &agrave; educa&ccedil;&atilde;o, muitos pais enfrentam dificuldades que podem comprometer suas chances. Entre os principais desafios, destacam-se:</p>
+<h3>Crit&eacute;rios de sele&ccedil;&atilde;o complexos ou pouco claros</h3>
+<p>Muitos editais apresentam crit&eacute;rios que s&atilde;o dif&iacute;ceis de compreender ou que n&atilde;o s&atilde;o devidamente explicados. Isso gera inseguran&ccedil;a e pode levar a erros no preenchimento das inscri&ccedil;&otilde;es ou na documenta&ccedil;&atilde;o exigida.</p>
+<h3>Falta de transpar&ecirc;ncia no processo</h3>
+<p>Alguns pais relatam falta de informa&ccedil;&otilde;es claras sobre a classifica&ccedil;&atilde;o, prazos e recursos dispon&iacute;veis. A aus&ecirc;ncia de canais eficientes de comunica&ccedil;&atilde;o pode dificultar o acompanhamento da sele&ccedil;&atilde;o.</p>
+<h3>Erros na documenta&ccedil;&atilde;o ou no cadastro</h3>
+<p>Documentos incorretos ou incompletos podem resultar em desclassifica&ccedil;&atilde;o autom&aacute;tica ou perda de pontos, prejudicando a candidatura da crian&ccedil;a.</p>
+<h3>Disputas judiciais e recursos administrativos</h3>
+<p>Em casos de indeferimento ou discord&acirc;ncia com o resultado, os pais muitas vezes precisam recorrer &agrave; esfera administrativa ou judicial para garantir o direito dos filhos.</p>
+<h2>A Import&acirc;ncia Do Defensor Jur&iacute;dico Para Pais Em Concursos Infantis</h2>
+<p>Diante dessas dificuldades, o papel de um <strong>defensor jur&iacute;dico</strong> torna-se essencial para orientar e representar as fam&iacute;lias. A atua&ccedil;&atilde;o desse profissional vai al&eacute;m do simples acompanhamento do processo; ele oferece suporte jur&iacute;dico especializado para garantir que os direitos das crian&ccedil;as sejam respeitados e que os pais tenham todas as ferramentas necess&aacute;rias para uma participa&ccedil;&atilde;o eficaz.</p>
+<h3>Orienta&ccedil;&atilde;o sobre direitos e deveres</h3>
+<p>Um defensor jur&iacute;dico esclarece os direitos das crian&ccedil;as e dos pais em rela&ccedil;&atilde;o &agrave; educa&ccedil;&atilde;o infantil, bem como os deveres estabelecidos pelos &oacute;rg&atilde;os p&uacute;blicos. Essa orienta&ccedil;&atilde;o ajuda a evitar erros comuns e a compreender melhor os crit&eacute;rios do concurso.</p>
+<h3>An&aacute;lise detalhada dos editais e documentos</h3>
+<p>O profissional revisa cuidadosamente os editais e os documentos exigidos, garantindo que todas as informa&ccedil;&otilde;es estejam corretas e que os pais estejam preparados para cumprir todas as etapas do processo.</p>
+<h3>Assessoria no preenchimento de inscri&ccedil;&otilde;es</h3>
+<p>Erros na inscri&ccedil;&atilde;o podem ser fatais para a candidatura da crian&ccedil;a. Um defensor jur&iacute;dico auxilia no preenchimento correto, evitando riscos desnecess&aacute;rios.</p>
+<h3>Representa&ccedil;&atilde;o em recursos administrativos</h3>
+<p>Caso haja problemas com a classifica&ccedil;&atilde;o ou com a an&aacute;lise da documenta&ccedil;&atilde;o, o defensor jur&iacute;dico pode preparar recursos administrativos eficientes para contestar decis&otilde;es equivocadas.</p>
+<h3>Atua&ccedil;&atilde;o judicial em casos de irregularidades</h3>
+<p>Quando os recursos administrativos n&atilde;o s&atilde;o suficientes ou quando h&aacute; ind&iacute;cios de viola&ccedil;&atilde;o dos direitos das crian&ccedil;as, o defensor jur&iacute;dico pode ingressar com a&ccedil;&otilde;es judiciais para garantir o acesso &agrave; vaga.</p>
+<h2>Exemplos Pr&aacute;ticos Da Atua&ccedil;&atilde;o Do Defensor Jur&iacute;dico Em Concursos Infantis</h2>
+<p>A atua&ccedil;&atilde;o do defensor jur&iacute;dico pode ser decisiva em diversas situa&ccedil;&otilde;es que os pais enfrentam durante concursos infantis. A seguir, alguns exemplos pr&aacute;ticos:</p>
+<h3>Contesta&ccedil;&atilde;o de crit&eacute;rios abusivos</h3>
+<p>Em alguns casos, os crit&eacute;rios estabelecidos nos editais podem ser considerados abusivos ou ilegais, como a exig&ecirc;ncia de documentos que n&atilde;o t&ecirc;m rela&ccedil;&atilde;o direta com o processo ou prioridades que n&atilde;o respeitam a legisla&ccedil;&atilde;o vigente. O defensor jur&iacute;dico pode identificar essas irregularidades e agir para que elas sejam corrigidas.</p>
+<h3>Revis&atilde;o de resultados e classifica&ccedil;&atilde;o</h3>
+<p>Quando h&aacute; erros na contagem de pontos ou na classifica&ccedil;&atilde;o das crian&ccedil;as, o profissional pode solicitar a revis&atilde;o oficial do processo, garantindo que a classifica&ccedil;&atilde;o seja justa e transparente.</p>
+<h3>A&ccedil;&otilde;es para garantir vagas em creches e pr&eacute;-escolas</h3>
+<p>Em munic&iacute;pios onde a oferta de vagas &eacute; insuficiente, a Justi&ccedil;a tem reconhecido o direito das crian&ccedil;as de serem matriculadas, mesmo que isso signifique a amplia&ccedil;&atilde;o da rede p&uacute;blica. O defensor jur&iacute;dico pode entrar com a&ccedil;&otilde;es para assegurar que o direito &agrave; educa&ccedil;&atilde;o infantil seja efetivado.</p>
+<h3>Defesa contra exclus&otilde;es indevidas</h3>
+<p>&Agrave;s vezes, crian&ccedil;as s&atilde;o exclu&iacute;das do processo seletivo por falhas formais que poderiam ser corrigidas. A interven&ccedil;&atilde;o jur&iacute;dica pode reverter essas decis&otilde;es e garantir que a crian&ccedil;a tenha oportunidade justa.</p>
+<h2>Como Escolher Um Defensor Jur&iacute;dico Qualificado Para Concursos Infantis?</h2>
+<p>A escolha do profissional adequado &eacute; fundamental para o sucesso da defesa dos interesses da fam&iacute;lia. Alguns aspectos importantes a serem considerados incluem:</p>
+<h3>Experi&ecirc;ncia em direito p&uacute;blico e educacional</h3>
+<p>Um defensor com conhecimento espec&iacute;fico em direito p&uacute;blico e legisla&ccedil;&atilde;o educacional possui as ferramentas necess&aacute;rias para atuar em concursos infantis.</p>
+<h3>Conhecimento sobre concursos p&uacute;blicos</h3>
+<p>Por se tratar de processos seletivos governamentais, a experi&ecirc;ncia em concursos p&uacute;blicos &eacute; um diferencial importante. Um <a href="https://alvesepassosgomes.com.br/concursospublicos/concursos-publicos/" target="_blank" rel="noopener">Advogado especialista em Concursos P&uacute;blicos</a> traz seguran&ccedil;a e dom&iacute;nio das normas espec&iacute;ficas que regem essas sele&ccedil;&otilde;es.</p>
+<h3>Reputa&ccedil;&atilde;o e refer&ecirc;ncias</h3>
+<p>Consultar opini&otilde;es de outros clientes e verificar a reputa&ccedil;&atilde;o do profissional no mercado pode ajudar a garantir a escolha de um defensor confi&aacute;vel.</p>
+<h3>Comunica&ccedil;&atilde;o clara e acess&iacute;vel</h3>
+<p>O profissional deve ser capaz de explicar os procedimentos de forma acess&iacute;vel, mantendo os pais informados sobre os passos do processo.</p>
+<h2>Medidas Preventivas Para Pais Que Desejam Participar De Concursos Infantis</h2>
+<p>Al&eacute;m da atua&ccedil;&atilde;o jur&iacute;dica, os pais tamb&eacute;m podem adotar algumas medidas preventivas para aumentar suas chances de sucesso:</p>
+<h3>Leia atentamente o edital</h3>
+<p>O edital &eacute; o documento que rege todo o concurso. Entender seus crit&eacute;rios, prazos e documentos exigidos &eacute; fundamental para evitar erros.</p>
+<h3>Organize a documenta&ccedil;&atilde;o com anteced&ecirc;ncia</h3>
+<p>Tenha todos os documentos da crian&ccedil;a e da fam&iacute;lia organizados e atualizados para facilitar o processo de inscri&ccedil;&atilde;o.</p>
+<h3>Busque informa&ccedil;&otilde;es oficiais</h3>
+<p>Acompanhe os canais oficiais do &oacute;rg&atilde;o respons&aacute;vel pelo concurso para obter informa&ccedil;&otilde;es precisas e atualizadas.</p>
+<h3>Consulte um defensor jur&iacute;dico antes de se inscrever</h3>
+<p>Um profissional pode orientar sobre os detalhes do processo, ajudando a evitar problemas futuros.</p>
+<h2>O Impacto Do Defensor Jur&iacute;dico Na Garantia Do Direito &Agrave; Educa&ccedil;&atilde;o Infantil</h2>
+<p>Garantir o acesso &agrave; educa&ccedil;&atilde;o infantil &eacute; mais do que uma formalidade; &eacute; uma quest&atilde;o de cidadania e desenvolvimento social. A atua&ccedil;&atilde;o do defensor jur&iacute;dico contribui para a efetiva&ccedil;&atilde;o desse direito, especialmente em contextos onde a competi&ccedil;&atilde;o por vagas &eacute; intensa e os processos seletivos s&atilde;o complexos.</p>
+<p>Ao proteger os interesses das crian&ccedil;as e orientar os pais, o defensor jur&iacute;dico ajuda a construir uma rela&ccedil;&atilde;o de confian&ccedil;a entre as fam&iacute;lias e o sistema p&uacute;blico de educa&ccedil;&atilde;o, promovendo maior transpar&ecirc;ncia e justi&ccedil;a.</p>
+<h2>Considera&ccedil;&otilde;es Finais</h2>
+<p>A participa&ccedil;&atilde;o em concursos infantis pode ser um momento delicado e cheio de incertezas para os pais. A complexidade dos processos e a import&acirc;ncia do resultado fazem com que contar com o suporte de um defensor jur&iacute;dico seja uma estrat&eacute;gia inteligente para garantir que os direitos das crian&ccedil;as sejam respeitados.</p>
+<p>Desde a orienta&ccedil;&atilde;o inicial at&eacute; a representa&ccedil;&atilde;o em eventuais recursos ou a&ccedil;&otilde;es judiciais, o defensor jur&iacute;dico atua como um aliado indispens&aacute;vel para que as fam&iacute;lias possam enfrentar os desafios dos concursos infantis com mais seguran&ccedil;a e tranquilidade.</p>
+<p>---</p>
+<p>Com a assessoria jur&iacute;dica adequada, os pais aumentam as chances de sucesso no ingresso dos filhos em institui&ccedil;&otilde;es educacionais, garantindo um futuro melhor para as crian&ccedil;as por meio do acesso &agrave; educa&ccedil;&atilde;o de qualidade.</p>
+        </div>
+
+        
+    </article>
+</main>
+
+<footer class="gs-footer">
+    <div class="container">
+        <div class="gs-footer__social">
+            
+            
+            
+            
+        </div>
+        
+        <ul class="gs-footer__menu">
+            
+        </ul>
+        
+        <div class="gs-footer__description" style="max-width: 600px; margin: 0 auto 2rem; color: var(--text-muted); font-size: 0.95rem; font-family: var(--font-ui);">
+            Um espaço sobre Crianças e Bebês
+        </div>
+        
+        
+        <div class="gs-footer__copyright">
+            bebesbrasil.com.br - Copyright 2027 © Todos os Direitos Reservados
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Carrossel nativo simplificado (substituto das chamadas de script originais caso tenha blocos CMS)
+    document.addEventListener('DOMContentLoaded', function() {
+        document.body.addEventListener('click', function(e) {
+            const btnPrev = e.target.closest('.btn-carousel-prev');
+            if (btnPrev) {
+                const wrapper = btnPrev.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft <= 5) { track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: -scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+            const btnNext = e.target.closest('.btn-carousel-next');
+            if (btnNext) {
+                const wrapper = btnNext.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft + track.offsetWidth >= track.scrollWidth - 5) { track.scrollTo({ left: 0, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+        });
+    });
+</script>
+</body>
+</html>
